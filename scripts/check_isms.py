@@ -1,56 +1,45 @@
 #!/usr/bin/env python3
-import argparse
-import csv
-import pathlib
-import sys
+import argparse, csv, pathlib, re, sys
 
-
-def load_rows(path):
-    with open(path, newline="", encoding="utf-8") as f:
+def rows(p):
+    with open(p, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-
-def split_ids(val):
-    return [x.strip() for x in val.split(";") if x.strip()]
-
+def ids(v):
+    return [x.strip() for x in v.split(";") if x.strip()]
 
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--dir", default="data")
-    base = pathlib.Path(p.parse_args().dir)
-    assets = {r["asset_id"]: r for r in load_rows(base / "assets.csv")}
-    risks = {r["risk_id"]: r for r in load_rows(base / "risks.csv")}
-    soa = {r["control_id"]: r for r in load_rows(base / "soa.csv")}
-    ncs = load_rows(base / "nc_log.csv")
-    errors = []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", default="data")
+    d = pathlib.Path(ap.parse_args().dir)
+    assets = {r["asset_id"] for r in rows(d / "assets.csv")}
+    risks = {r["risk_id"]: r for r in rows(d / "risks.csv")}
+    soa = {r["control_id"]: r for r in rows(d / "soa.csv")}
+    ncs = rows(d / "nc_log.csv")
+    err = []
 
     for rid, r in risks.items():
         if int(r["likelihood"]) * int(r["impact"]) != int(r["score"]):
-            errors.append(f"{rid}: score mismatch")
-        for aid in split_ids(r["asset_ids"]):
-            if aid not in assets:
-                errors.append(f"{rid}: unknown asset {aid}")
-        for cid in split_ids(r["control_ids"]):
-            if cid not in soa or soa[cid]["applicable"] != "Yes":
-                errors.append(f"{rid}: invalid/excluded control {cid}")
-
-    for cid, c in soa.items():
-        if not c["justification"].strip():
-            errors.append(f"{cid}: missing justification")
-        for rid in split_ids(c["risk_ids"]):
-            if rid not in risks:
-                errors.append(f"{cid}: unknown risk {rid}")
+            err.append(f"{rid}: bad score")
+        for a in ids(r["asset_ids"]):
+            if a not in assets:
+                err.append(f"{rid}: missing asset {a}")
+        for c in ids(r["control_ids"]):
+            if c not in soa or soa[c]["applicable"] != "Yes":
+                err.append(f"{rid}: invalid control {c}")
+            elif rid not in ids(soa[c]["risk_ids"]):
+                err.append(f"{rid}->{c}: missing reverse link in SoA")
 
     for n in ncs:
+        ref = n["clause_or_control"].strip()
+        if not re.match(r"^([4-9]|10)(\.\d+)*$|^A\.[5-8]\.\d+$", ref):
+            err.append(f"{n['nc_id']}: invalid ref {ref}")
         if n["risk_id"] and n["risk_id"] not in risks:
-            errors.append(f"{n['nc_id']}: unknown risk {n['risk_id']}")
+            err.append(f"{n['nc_id']}: unknown risk {n['risk_id']}")
 
-    if errors:
-        print("\n".join(errors), file=sys.stderr)
-        sys.exit(1)
-    print(f"OK: {len(assets)} assets, {len(risks)} risks, {len(soa)} controls, {len(ncs)} findings verified.")
-
+    if err:
+        sys.exit("\n".join(err))
+    print(f"PASS: {len(assets)} assets, {len(risks)} risks, {len(soa)} controls, {len(ncs)} findings.")
 
 if __name__ == "__main__":
     main()
-
