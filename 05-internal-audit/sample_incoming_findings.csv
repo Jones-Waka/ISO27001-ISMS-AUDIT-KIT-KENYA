@@ -1,0 +1,3 @@
+grade,clause_or_control,risk_id,finding,root_cause,corrective_action,due_date
+Minor,A.5.18,RSK-01,Two transferred branch tellers retained legacy read access for 9 days after role change,HR transfer workflow did not trigger automated ITSM access modification ticket,Integrate HR mover notifications with Freshdesk JML automation (<15m SLA),2027-03-10
+OFI,A.8.8,,Vulnerability scan report lacked formal risk-acceptance sign-off for one medium-severity legacy printer firmware finding,Vulnerability management SOP only defined sign-off thresholds for High/Critical CVSS scores,Update SOP to require quarterly sign-off for Medium findings >60 days old,2027-03-15
