@@ -1,0 +1,4 @@
+rtp_id,risk_id,treatment_option,control_ids,action_plan,owner,target_date,residual_likelihood,residual_impact,residual_score,residual_rating,status
+RTP-01,RSK-01,Mitigate,A.5.15;A.8.2,Enforce named PAM vault checkout with MFA and quarterly DBA access attestation,Head of ICT,2027-02-15,2,3,6,Medium,In Progress
+RTP-02,RSK-02,Mitigate,A.8.24,Deploy field-level AES-256 PII encryption on mobile API and mask UAT staging tables,Digital Channels Lead,2027-02-28,1,3,3,Low,In Progress
+RTP-03,RSK-03,Mitigate,A.8.13,Maintain immutable 3-2-1 off-site air-gapped backups with monthly restore verification,Infrastructure Lead,2027-01-31,1,4,4,Low,Implemented
