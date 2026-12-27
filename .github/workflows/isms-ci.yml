@@ -18,9 +18,11 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Build 93-control Annex A Statement of Applicability
+        run: python3 scripts/build_soa.py --sector sacco --out data/soa.csv
+
       - name: Validate ISMS referential integrity
         run: python3 scripts/check_isms.py --dir data
 
       - name: Test multi-sector client generator
         run: python3 scripts/init_engagement.py --client "Demo Bank" --sector bank --dest /tmp/demo
-
