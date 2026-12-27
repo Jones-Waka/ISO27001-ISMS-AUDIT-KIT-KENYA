@@ -1,2 +1,36 @@
-# ISO27001-ISMS-AUDIT-KIT-KENYA
-First-Time ISO/IEC 27001:2022 ISMS &amp; Internal Audit Kit for Kenya (SACCOs, Fintech, Banks, FMCG, Telecom): 93 Annex A Controls, KDPA, SASRA, CBK, CA Compliance &amp; Python Integrity CI.
+[![ISMS Integrity CI](https://github.com)](https://github.com)
+
+# ISO/IEC 27001:2022 ISMS & First-Time Internal Audit Kit (Kenya)
+
+> **TL;DR — Consulting & Certification Kit:** A compliance-as-code ISO/IEC 27001:2022 (incl. Amd 1:2024) ISMS and first-time audit toolkit for **SACCOs, Fintechs, Banks, FMCG, and Telecom** firms in Kenya. Maps all **93 Annex A controls** to **KDPA (2019), SASRA, CBK, and CA** rules with automated Python integrity checks.
+
+## 1. End-to-End Traceability Model
+
+```mermaid
+flowchart LR
+    A[Clause 4: Scope & Laws] --> B[Assets & Risk Register]
+    B --> C[93-Control SoA]
+    C --> D[First-Time Audit IA-01]
+    D --> E[Findings & CAPA Log]
+    E -->|Updates Controls| B
+    D --> F[Clause 9.3 Mgmt Review]
+    F -->|Stage 1 Gate| A
+```
+
+## 2. Repository Structure
+* **`data/`**: Core relational CSVs (`assets.csv`, `risks.csv`, `soa.csv` with all 93 controls, and `nc_log.csv`).
+* **`docs/`**: Clause 4 context/statutory register, Stage 1 readiness checklist, and Clause 9.3 Management Review template.
+* **`05-internal-audit/`**: ISO 19011 audit checklist, first-time audit report (`IA-2027-01`), 5-Whys CAPA tracker, and sample findings CSV.
+* **`scripts/`**: Python CLI tools (`build_soa.py`, `check_isms.py`, `init_engagement.py`, `import_findings.py`).
+
+## 3. CLI Quickstart
+```bash
+python3 scripts/build_soa.py --sector sacco --out data/soa.csv
+python3 scripts/check_isms.py --dir data
+python3 scripts/init_engagement.py --client "Savanna Fintech" --sector fintech --dest ./client-kit
+python3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.csv --kit data --source IA-2027-02
+```
+
+## 4. Practitioner FAQ
+* **How does this kit prevent Stage 1 audit failures?** `scripts/check_isms.py` runs in GitHub Actions to verify bidirectional links across assets, risks, all 93 Annex A controls, and audit findings.
+* **How does it adapt to different sectors?** Passing `--sector` (`sacco`, `fintech`, `bank`, `fmcg`, `telecom`) applies sector-specific Kenyan legal baselines and starter risk profiles automatically.
