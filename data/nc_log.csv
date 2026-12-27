@@ -1,0 +1,4 @@
+nc_id,grade,clause_or_control,risk_id,finding,corrective_action,due_date,status
+NC-01,Major,A.8.2,RSK-01,Shared emergency DBA account lacked individual attribution logs,Enforce named PAM vault sessions with MFA,2027-02-15,Open
+NC-02,Minor,9.2,RSK-01,First internal audit independence compromised where IT audited own firewall rules,Assign independent external/peer auditor for technical controls,2027-02-10,Open
+OFI-01,OFI,A.8.24,RSK-02,Member national IDs stored in plaintext in staging database,Mask staging exports per KDPA data minimization rules,2027-02-28,Open
