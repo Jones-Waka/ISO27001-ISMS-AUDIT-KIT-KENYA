@@ -1,1 +1,26 @@
+name: ISMS Integrity CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate ISMS referential integrity
+        run: python3 scripts/check_isms.py --dir data
+
+      - name: Test multi-sector client generator
+        run: python3 scripts/init_engagement.py --client "Demo Bank" --sector bank --dest /tmp/demo
 
