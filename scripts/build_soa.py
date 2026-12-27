@@ -1,3 +1,21 @@
+#!/usr/bin/env python3
+import argparse
+import csv
+import pathlib
+
+SECTOR_DRIVERS = {
+    "sacco": "SASRA;KDPA",
+    "fintech": "CBK;PCI-DSS;KDPA",
+    "bank": "CBK;NPS-Act;KDPA",
+    "fmcg": "KDPA;TISAX",
+    "telecom": "CA-Kenya;KICA;KDPA",
+}
+
+CONTROLS = [
+    ("A.5.1", "Organizational", "Information security policy framework", "Implemented", "", "Board-approved ISMS policy reviewed annually"),
+    # ... keep all 93 control tuples here ...
+]
+
 def main():
     ap = argparse.ArgumentParser(description="Build 93-control ISO/IEC 27001:2022 SoA CSV")
     ap.add_argument("--sector", choices=SECTOR_DRIVERS.keys(), default="sacco")
