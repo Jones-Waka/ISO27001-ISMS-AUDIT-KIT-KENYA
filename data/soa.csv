@@ -65,3 +65,30 @@ A.8.4,Technological,Access to source code and repositories,Yes,Planned,,SASRA;KD
 A.8.5,Technological,Secure authentication enforcement,Yes,Implemented,RSK-01,SASRA;KDPA,Strong password complexity, lockout thresholds, and MFA enforced
 A.8.6,Technological,Capacity and resource management,Yes,Implemented,,SASRA;KDPA,Automated CPU, memory, storage, and WAN bandwidth alerting
 A.8.7,Technological,Protection against malware,Yes,Implemented,RSK-03,SASRA;KDPA,Next-gen anti-malware and real-time behavioral blocking on all hosts
+A.8.8,Technological,Management of technical vulnerabilities,Yes,Implemented,,SASRA;KDPA,Monthly vulnerability scans and <72h patching for CVSS >= 9.0
+A.8.9,Technological,Configuration management baselines,Yes,Planned,,SASRA;KDPA,Hardened CIS baseline templates for servers, firewalls, and cloud
+A.8.10,Technological,Information deletion and data retention,Yes,Planned,RSK-02,SASRA;KDPA,Automated purging of expired PII and staging records per KDPA
+A.8.11,Technological,Data masking and anonymization,Yes,Planned,RSK-02,SASRA;KDPA,Tokenization/masking applied before loading data into UAT/staging
+A.8.12,Technological,Data leakage prevention (DLP),Yes,Planned,RSK-02,SASRA;KDPA,Email and endpoint DLP rules blocking bulk unencrypted PII exfiltration
+A.8.13,Technological,Information backup and recovery,Yes,Implemented,RSK-03,SASRA;KDPA,Immutable 3-2-1 off-site backups tested via monthly restore drills
+A.8.14,Technological,Redundancy of information processing facilities,Yes,Implemented,RSK-03,SASRA;KDPA,HA firewall pairs, dual-ISP SD-WAN, and multi-AZ cloud failover
+A.8.15,Technological,Event logging and audit trails,Yes,Implemented,RSK-01,SASRA;KDPA,Centralized SIEM ingestion across firewalls, AD, DBs, and cloud
+A.8.16,Technological,Monitoring activities and anomaly detection,Yes,Implemented,RSK-01,SASRA;KDPA,24/7 SIEM correlation rules alerting on brute-force and privilege abuse
+A.8.17,Technological,Clock synchronization,Yes,Implemented,,SASRA;KDPA,All servers, firewalls, and SIEM nodes synced to authoritative NTP
+A.8.18,Technological,Use of privileged utility programs,Yes,Planned,,SASRA;KDPA,System diagnostic tools restricted to jump-hosts with session logging
+A.8.19,Technological,Installation of software on operational systems,Yes,Implemented,,SASRA;KDPA,Application allow-listing and CAB approval required for production installs
+A.8.20,Technological,Network security controls,Yes,Implemented,,SASRA;KDPA,Next-Gen Firewall IPS, anti-botnet, and default-deny inter-VLAN rules
+A.8.21,Technological,Security of network services,Yes,Implemented,,SASRA;KDPA,Encrypted site-to-site IPsec VPNs and documented ISP SLA baselines
+A.8.22,Technological,Segregation of networks,Yes,Implemented,,SASRA;KDPA,Micro-segmented VLANs isolating Prod, Corp, Guest, and Biometric/CCTV
+A.8.23,Technological,Web filtering,Yes,Implemented,,SASRA;KDPA,DNS and NGFW web category filtering blocking malicious and shadow-AI sites
+A.8.24,Technological,Use of cryptography and key management,Yes,Partially Implemented,RSK-02,SASRA;KDPA,TLS 1.3 & AES-256 at rest active; field-level PII encryption pending
+A.8.25,Technological,Secure development life cycle (SDLC),Yes,Planned,,SASRA;KDPA,Security requirements and peer code review embedded in CI/CD
+A.8.26,Technological,Application security requirements,Yes,Planned,,SASRA;KDPA,OWASP ASVS baseline enforced for customer-facing web and mobile APIs
+A.8.27,Technological,Secure system architecture and engineering,Yes,Implemented,,SASRA;KDPA,Zero-trust defense-in-depth architecture documented across tiers
+A.8.28,Technological,Secure coding practices,Yes,Planned,,SASRA;KDPA,Static analysis (SAST) and dependency scanning in pull requests
+A.8.29,Technological,Security testing in development and acceptance,Yes,Planned,,SASRA;KDPA,Pre-release penetration testing and DAST scanning prior to deployment
+A.8.30,Technological,Outsourced development governance,Yes,Planned,,SASRA;KDPA,Security SLAs, IP ownership, and code escrow for third-party developers
+A.8.31,Technological,"Separation of development, test, and production",Yes,Implemented,,SASRA;KDPA,Strict network and credential isolation between Dev, UAT, and Prod
+A.8.32,Technological,Change management controls,Yes,Implemented,,SASRA;KDPA,Formal CAB ticket approval, rollback plan, and peer testing before change
+A.8.33,Technological,Test information protection,Yes,Planned,RSK-02,SASRA;KDPA,Synthetic or masked datasets mandated for non-production testing
+A.8.34,Technological,Protection of systems during audit testing,Yes,Implemented,,SASRA;KDPA,Read-only audit accounts and scheduled windows for external pen-tests
