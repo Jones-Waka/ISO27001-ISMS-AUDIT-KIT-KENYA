@@ -24,11 +24,23 @@ flowchart LR
 * **`scripts/`**: Python CLI tools (`build_soa.py`, `check_isms.py`, `init_engagement.py`, `import_findings.py`).
 
 ## 3. CLI Quickstart
+
+Run the end-to-end consulting and first-time audit workflow from the repository root:
+
 ```bash
-python3 scripts/build_soa.py --sector sacco --out data/soa.csv
-python3 scripts/check_isms.py --dir data
-python3 scripts/init_engagement.py --client "Savanna Fintech" --sector fintech --dest ./client-kit
-python3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.csv --kit data --source IA-2027-02
+# 1. Scaffold a new client engagement (sacco | fintech | bank | fmcg | telecom)
+python3 scripts/init_engagement.py --client "Savanna Fintech Ltd" --sector fintech --dest /tmp/client-kit
+
+# 2. Generate the 93-control Annex A SoA and sync bidirectional risk links
+python3 scripts/build_soa.py --sector fintech --template data/soa.csv --risks /tmp/client-kit/risks.csv --out /tmp/client-kit/soa.csv
+
+# 3. Validate and import internal audit findings (rejects generic root causes)
+python3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.csv --kit /tmp/client-kit --source IA-2027-01 --append
+
+# 4. Run full bidirectional referential-integrity validation across the ISMS kit
+python3 scripts/check_isms.py --dir /tmp/client-kit
+```
+on3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.csv --kit data --source IA-2027-02
 ```
 
 ## 4. Practitioner FAQ
