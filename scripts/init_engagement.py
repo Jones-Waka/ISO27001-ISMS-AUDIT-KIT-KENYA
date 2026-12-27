@@ -1,38 +1,28 @@
 #!/usr/bin/env python3
-import argparse
-import csv
-import pathlib
+import argparse, csv, pathlib
 
-SECTOR_LAWS = {
-    "sacco": "SASRA ICT Risk Guidelines; KDPA 2019; ODPC Rules",
-    "fintech": "CBK NPS Act; PCI DSS v4.0.1; KDPA 2019",
-    "bank": "CBK Prudential Guidelines; NPS Act; KDPA 2019",
-    "fmcg": "KDPA 2019; TISAX Supply Chain; OSHA",
-    "telecom": "CA Kenya Cyber Guidelines; KICA; KDPA 2019",
+SECTORS = {
+    "sacco": ("SASRA Guidelines; KDPA 2019", [("AST-01", "Core SACCO DB", "ICT Lead"), ("AST-02", "Mobile USSD API", "Digital Lead")], [("RSK-01", "Unauthorized ledger access", "AST-01", 4, 5, "A.5.15;A.8.2")]),
+    "fintech": ("CBK NPS Act; PCI DSS; KDPA", [("AST-01", "Payments API", "CTO"), ("AST-02", "KYC Vault", "DPO")], [("RSK-01", "API token hijack", "AST-01", 4, 5, "A.8.24")]),
+    "bank": ("CBK Prudential; NPS Act; KDPA", [("AST-01", "Core Banking", "CISO"), ("AST-02", "SWIFT Gateway", "Ops Lead")], [("RSK-01", "Privileged abuse", "AST-01", 3, 5, "A.8.2")]),
+    "fmcg": ("KDPA 2019; TISAX; OSHA", [("AST-01", "ERP Cluster", "IT Mgr"), ("AST-02", "Biometric Gate", "HR Mgr")], [("RSK-01", "Ransomware on ERP", "AST-01", 4, 5, "A.8.13")]),
+    "telecom": ("CA Kenya Rules; KICA; KDPA", [("AST-01", "Billing Core", "NOC Lead"), ("AST-02", "Subscriber HLR", "DPO")], [("RSK-01", "Subscriber PII leak", "AST-02", 4, 5, "A.8.24")]),
 }
 
-
 def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("--client", required=True)
-    p.add_argument("--sector", choices=SECTOR_LAWS.keys(), required=True)
-    p.add_argument("--dest", required=True)
-    args = p.parse_args()
-    out = pathlib.Path(args.dest)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--client", required=True)
+    ap.add_argument("--sector", choices=SECTORS, required=True)
+    ap.add_argument("--dest", required=True)
+    a = ap.parse_args()
+    out = pathlib.Path(a.dest)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "engagement.md").write_text(
-        f"# ISMS Audit Scope: {args.client}\n"
-        f"- Sector: {args.sector.upper()}\n"
-        f"- Legal Baseline: {SECTOR_LAWS[args.sector]}\n"
-        f"- Audit Type: First-Time Stage 1 Readiness Audit\n",
-        encoding="utf-8",
-    )
-    with open(out / "risks.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["risk_id", "title", "asset_ids", "likelihood", "impact", "score", "control_ids"])
-    print(f"Initialized {args.sector} engagement for {args.client} in {out}")
-
+    laws, assets, risks = SECTORS[a.sector]
+    (out / "scope.md").write_text(f"# {a.client} ISMS Scope\n- Sector: {a.sector.upper()}\n- Statutes: {laws}\n- Stage: First-Time Audit\n")
+    with open(out / "assets.csv", "w", newline="") as f:
+        csv.writer(f).writerows([["asset_id", "name", "owner", "classification"], *[[x[0], x[1], x[2], "Restricted"] for x in assets]])
+    with open(out / "risks.csv", "w", newline="") as f:
+        csv.writer(f).writerows([["risk_id", "title", "asset_ids", "likelihood", "impact", "score", "control_ids"], *[[r[0], r[1], r[2], r[3], r[4], r[3]*r[4], r[5]] for r in risks]])
 
 if __name__ == "__main__":
     main()
-
