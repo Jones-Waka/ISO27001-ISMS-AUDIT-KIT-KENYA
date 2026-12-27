@@ -1,4 +1,4 @@
-[![ISMS Integrity CI](https://github.comJones-Waka/ISO27001-ISMS-AUDIT-KIT-KENYA/actions/workflows/isms-ci.yml/badge.svg)](https://github.comJones-Waka/ISO27001-ISMS-AUDIT-KIT-KENYA/actions/workflows/isms-ci.yml)
+[![ISMS Integrity CI](https://github.com)](https://github.com)
 
 # ISO/IEC 27001:2022 ISMS & First-Time Internal Audit Kit (Kenya)
 
@@ -24,7 +24,6 @@ flowchart LR
 * **`scripts/`**: Python CLI tools (`build_soa.py`, `check_isms.py`, `init_engagement.py`, `import_findings.py`).
 
 ## 3. CLI Quickstart
-
 Run the end-to-end consulting and first-time audit workflow from the repository root:
 
 ```bash
@@ -40,8 +39,7 @@ python3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.cs
 # 4. Run full bidirectional referential-integrity validation across the ISMS kit
 python3 scripts/check_isms.py --dir /tmp/client-kit
 ```
-on3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.csv --kit data --source IA-2027-02
-```
+
 
 ## 4. Practitioner FAQ
 * **How does this kit prevent Stage 1 audit failures?** `scripts/check_isms.py` runs in GitHub Actions to verify bidirectional links across assets, risks, all 93 Annex A controls, and audit findings.
