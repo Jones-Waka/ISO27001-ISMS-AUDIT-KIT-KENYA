@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-import argparse, csv, pathlib, re, sys
+import argparse
+import csv
+import pathlib
+import re
+import sys
 
 def rows(p):
     with open(p, newline="", encoding="utf-8") as f:
@@ -8,8 +12,17 @@ def rows(p):
 def ids(v):
     return [x.strip() for x in v.split(";") if x.strip()]
 
+def expected_rating(score):
+    if score >= 15:
+        return "Critical"
+    if score >= 10:
+        return "High"
+    if score >= 5:
+        return "Medium"
+    return "Low"
+
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description="Validate ISO/IEC 27001 ISMS relational integrity")
     ap.add_argument("--dir", default="data")
     d = pathlib.Path(ap.parse_args().dir)
     assets = {r["asset_id"] for r in rows(d / "assets.csv")}
@@ -19,8 +32,18 @@ def main():
     err = []
 
     for rid, r in risks.items():
-        if int(r["likelihood"]) * int(r["impact"]) != int(r["score"]):
-            err.append(f"{rid}: bad score")
+        l_val = int(r["likelihood"])
+        i_val = int(r["impact"])
+        score = int(r["score"])
+        rating = r.get("rating", "").strip()
+
+        if not (1 <= l_val <= 5 and 1 <= i_val <= 5):
+            err.append(f"{rid}: likelihood/impact out of 1..5 range")
+        if l_val * i_val != score:
+            err.append(f"{rid}: bad score {score} (expected {l_val * i_val})")
+        if rating != expected_rating(score):
+            err.append(f"{rid}: bad rating '{rating}' for score {score} (expected '{expected_rating(score)}')")
+
         for a in ids(r["asset_ids"]):
             if a not in assets:
                 err.append(f"{rid}: missing asset {a}")
