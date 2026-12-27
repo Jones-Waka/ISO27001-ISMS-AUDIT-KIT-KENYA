@@ -19,7 +19,7 @@ flowchart LR
 
 ## 2. Repository Structure
 * **`data/`**: Core relational CSVs (`assets.csv`, `risks.csv`, `soa.csv` with all 93 controls, and `nc_log.csv`).
-* **`docs/`**: Clause 4 context/statutory register, Stage 1 readiness checklist, and Clause 9.3 Management Review template.
+* **[docs/](./docs/)**: Clause 4 context/statutory register, Stage 1 readiness checklist, Clause 9.3 Management Review template, and **[End-to-End Internal & External Certification Audit SOP (Stage 1 & Stage 2)](./docs/04-end-to-end-audit-process.md)**.
 * **`05-internal-audit/`**: ISO 19011 audit checklist, first-time audit report (`IA-2027-01`), 5-Whys CAPA tracker, and sample findings CSV.
 * **`scripts/`**: Python CLI tools (`build_soa.py`, `check_isms.py`, `init_engagement.py`, `import_findings.py`).
 
