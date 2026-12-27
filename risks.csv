@@ -1,0 +1,4 @@
+risk_id,title,asset_ids,likelihood,impact,score,control_ids
+RSK-01,Unauthorized privileged DB query on member accounts,AST-01,4,5,20,A.5.15;A.8.2
+RSK-02,Unencrypted member PII exposure on mobile API,AST-02;AST-03,3,5,15,A.8.24
+RSK-03,Backup ransomware encryption without offline copy,AST-01,3,5,15,A.8.13
