@@ -1,5 +1,94 @@
-control_id,title,applicable,status,risk_ids,legal_driver,justification
-A.5.15,Access control,Yes,Implemented,RSK-01,SASRA;KDPA,Enforces role-based access on core SACCO ledgers
-A.8.2,Privileged access rights,Yes,Partially Implemented,RSK-01,SASRA,PAM enforced for DBAs; quarterly review overdue
-A.8.13,Information backup,Yes,Implemented,RSK-03,SASRA,Immutable off-site backups tested monthly
-A.8.24,Use of cryptography,Yes,Partially Implemented,RSK-02,KDPA Sec. 41,TLS 1.3 active; field-level PII encryption pending
+control_id,theme,title,applicable,status,risk_ids,legal_driver,justification
+A.5.1,Organizational,Policies for information security,Yes,Implemented,,SASRA;KDPA,Board-approved ISMS policy published
+A.5.2,Organizational,Organizational Control A.5.2,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.3,Organizational,Organizational Control A.5.3,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.4,Organizational,Organizational Control A.5.4,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.5,Organizational,Organizational Control A.5.5,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.6,Organizational,Organizational Control A.5.6,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.7,Organizational,Organizational Control A.5.7,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.8,Organizational,Organizational Control A.5.8,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.9,Organizational,Inventory of information and other associated assets,Yes,Implemented,,SASRA;KDPA,Maintained in assets.csv
+A.5.10,Organizational,Organizational Control A.5.10,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.11,Organizational,Organizational Control A.5.11,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.12,Organizational,Organizational Control A.5.12,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.13,Organizational,Organizational Control A.5.13,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.14,Organizational,Organizational Control A.5.14,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.15,Organizational,Access control,Yes,Implemented,RSK-01,SASRA;KDPA,RBAC enforced on core production systems
+A.5.16,Organizational,Organizational Control A.5.16,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.17,Organizational,Organizational Control A.5.17,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.18,Organizational,Access rights,Yes,Implemented,RSK-01,SASRA;KDPA,Quarterly user access reviews enforced
+A.5.19,Organizational,Organizational Control A.5.19,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.20,Organizational,Organizational Control A.5.20,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.21,Organizational,Organizational Control A.5.21,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.22,Organizational,Organizational Control A.5.22,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.23,Organizational,Organizational Control A.5.23,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.24,Organizational,Information security incident management planning,Yes,Implemented,,SASRA;KDPA,72-hour ODPC and regulator breach workflow
+A.5.25,Organizational,Organizational Control A.5.25,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.26,Organizational,Organizational Control A.5.26,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.27,Organizational,Organizational Control A.5.27,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.28,Organizational,Organizational Control A.5.28,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.29,Organizational,Organizational Control A.5.29,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.30,Organizational,Organizational Control A.5.30,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.31,Organizational,Organizational Control A.5.31,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.32,Organizational,Organizational Control A.5.32,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.33,Organizational,Organizational Control A.5.33,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.34,Organizational,Privacy and protection of PII,Yes,Implemented,RSK-02,SASRA;KDPA,Aligned with Kenya Data Protection Act 2019
+A.5.35,Organizational,Organizational Control A.5.35,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.36,Organizational,Organizational Control A.5.36,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.5.37,Organizational,Organizational Control A.5.37,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.1,People,People Control A.6.1,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.2,People,People Control A.6.2,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.3,People,"Information security awareness, education and training",Yes,Implemented,,SASRA;KDPA,Mandatory onboarding and annual security training
+A.6.4,People,People Control A.6.4,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.5,People,People Control A.6.5,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.6,People,People Control A.6.6,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.7,People,People Control A.6.7,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.6.8,People,People Control A.6.8,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.1,Physical,Physical security perimeters,Yes,Implemented,,SASRA;KDPA,Biometric and mantrap controls at server rooms
+A.7.2,Physical,Physical Control A.7.2,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.3,Physical,Physical Control A.7.3,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.4,Physical,Physical Control A.7.4,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.5,Physical,Physical Control A.7.5,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.6,Physical,Physical Control A.7.6,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.7,Physical,Physical Control A.7.7,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.8,Physical,Physical Control A.7.8,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.9,Physical,Physical Control A.7.9,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.10,Physical,Physical Control A.7.10,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.11,Physical,Physical Control A.7.11,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.12,Physical,Physical Control A.7.12,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.13,Physical,Physical Control A.7.13,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.7.14,Physical,Physical Control A.7.14,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.1,Technological,Technological Control A.8.1,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.2,Technological,Privileged access rights,Yes,Partially Implemented,RSK-01,SASRA;KDPA,PAM enforced; quarterly DBA review overdue
+A.8.3,Technological,Technological Control A.8.3,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.4,Technological,Technological Control A.8.4,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.5,Technological,Technological Control A.8.5,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.6,Technological,Technological Control A.8.6,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.7,Technological,Technological Control A.8.7,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.8,Technological,Technological Control A.8.8,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.9,Technological,Technological Control A.8.9,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.10,Technological,Technological Control A.8.10,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.11,Technological,Technological Control A.8.11,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.12,Technological,Technological Control A.8.12,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.13,Technological,Information backup,Yes,Implemented,RSK-03,SASRA;KDPA,Immutable off-site backups tested monthly
+A.8.14,Technological,Technological Control A.8.14,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.15,Technological,Logging,Yes,Implemented,RSK-01,SASRA;KDPA,Centralized SIEM log ingestion active
+A.8.16,Technological,Technological Control A.8.16,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.17,Technological,Technological Control A.8.17,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.18,Technological,Technological Control A.8.18,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.19,Technological,Technological Control A.8.19,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.20,Technological,Technological Control A.8.20,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.21,Technological,Technological Control A.8.21,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.22,Technological,Technological Control A.8.22,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.23,Technological,Technological Control A.8.23,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.24,Technological,Use of cryptography,Yes,Partially Implemented,RSK-02,SASRA;KDPA,TLS 1.3 active; field-level PII encryption pending
+A.8.25,Technological,Technological Control A.8.25,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.26,Technological,Technological Control A.8.26,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.27,Technological,Technological Control A.8.27,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.28,Technological,Technological Control A.8.28,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.29,Technological,Technological Control A.8.29,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.30,Technological,Technological Control A.8.30,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.31,Technological,Technological Control A.8.31,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.32,Technological,Technological Control A.8.32,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.33,Technological,Technological Control A.8.33,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
+A.8.34,Technological,Technological Control A.8.34,Yes,Planned,,SASRA;KDPA,Required under SASRA;KDPA baseline and ISMS risk treatment plan
