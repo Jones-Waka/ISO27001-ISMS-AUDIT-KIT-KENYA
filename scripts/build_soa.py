@@ -3,13 +3,6 @@ import argparse
 import csv
 import pathlib
 
-THEMES = [
-    ("A.5", 37, "Organizational"),
-    ("A.6", 8, "People"),
-    ("A.7", 14, "Physical"),
-    ("A.8", 34, "Technological"),
-]
-
 SECTOR_DRIVERS = {
     "sacco": "SASRA;KDPA",
     "fintech": "CBK;PCI-DSS;KDPA",
@@ -18,51 +11,68 @@ SECTOR_DRIVERS = {
     "telecom": "CA-Kenya;KICA;KDPA",
 }
 
-OVERRIDES = {
-    "A.5.1": ("Policies for information security", "Yes", "Implemented", "", "Board-approved ISMS policy published"),
-    "A.5.9": ("Inventory of information and other associated assets", "Yes", "Implemented", "", "Maintained in assets.csv"),
-    "A.5.15": ("Access control", "Yes", "Implemented", "RSK-01", "RBAC enforced on core production systems"),
-    "A.5.18": ("Access rights", "Yes", "Implemented", "RSK-01", "Quarterly user access reviews enforced"),
-    "A.5.24": ("Information security incident management planning", "Yes", "Implemented", "", "72-hour ODPC and regulator breach workflow"),
-    "A.5.34": ("Privacy and protection of PII", "Yes", "Implemented", "RSK-02", "Aligned with Kenya Data Protection Act 2019"),
-    "A.6.3": ("Information security awareness, education and training", "Yes", "Implemented", "", "Mandatory onboarding and annual security training"),
-    "A.7.1": ("Physical security perimeters", "Yes", "Implemented", "", "Biometric and mantrap controls at server rooms"),
-    "A.8.2": ("Privileged access rights", "Yes", "Partially Implemented", "RSK-01", "PAM enforced; quarterly DBA review overdue"),
-    "A.8.13": ("Information backup", "Yes", "Implemented", "RSK-03", "Immutable off-site backups tested monthly"),
-    "A.8.15": ("Logging", "Yes", "Implemented", "RSK-01", "Centralized SIEM log ingestion active"),
-    "A.8.24": ("Use of cryptography", "Yes", "Partially Implemented", "RSK-02", "TLS 1.3 active; field-level PII encryption pending"),
-}
-
-def main():
-    ap = argparse.ArgumentParser(description="Build 93-control ISO/IEC 27001:2022 SoA CSV")
-    ap.add_argument("--sector", choices=SECTOR_DRIVERS.keys(), default="sacco")
-    ap.add_argument("--out", default="data/soa.csv")
-    args = ap.parse_args()
-
-    out_path = pathlib.Path(args.out)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    default_driver = SECTOR_DRIVERS[args.sector]
-
-    rows = []
-    for prefix, count, theme in THEMES:
-        for i in range(1, count + 1):
-            cid = f"{prefix}.{i}"
-            if cid in OVERRIDES:
-                title, app, status, risks, just = OVERRIDES[cid]
-            else:
-                title = f"{theme} Control {cid}"
-                app = "Yes"
-                status = "Planned"
-                risks = ""
-                just = f"Required under {default_driver} baseline and ISMS risk treatment plan"
-            rows.append([cid, theme, title, app, status, risks, default_driver, just])
-
-    with open(out_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["control_id", "theme", "title", "applicable", "status", "risk_ids", "legal_driver", "justification"])
-        w.writerows(rows)
-
-    print(f"Generated {len(rows)} Annex A controls for sector '{args.sector}' -> {out_path}")
-
-if __name__ == "__main__":
-    main()
+# Paraphrased ISO/IEC 27001:2022 Annex A control titles & practitioner justifications (all 93 controls)
+CONTROLS = [
+    # Theme A.5: Organizational (37 controls)
+    ("A.5.1", "Organizational", "Information security policy framework", "Implemented", "", "Board-approved ISMS policy reviewed annually"),
+    ("A.5.2", "Organizational", "Information security roles and accountability", "Implemented", "", "Documented RACI matrix signed by executive leadership"),
+    ("A.5.3", "Organizational", "Segregation of conflicting duties", "Implemented", "RSK-01", "Maker-checker controls enforced across core ledgers and approvals"),
+    ("A.5.4", "Organizational", "Management governance responsibilities", "Implemented", "", "Executive oversight enforced through quarterly risk committee"),
+    ("A.5.5", "Organizational", "Engagement with regulatory authorities", "Implemented", "", "Designated liaison contacts for ODPC, sector regulator, and KE-CIRT"),
+    ("A.5.6", "Organizational", "Engagement with security special interest groups", "Planned", "", "Active membership in regional CERT and sector threat-sharing forums"),
+    ("A.5.7", "Organizational", "Threat intelligence collection and analysis", "Planned", "", "Actionable threat feeds integrated into SIEM alerting rules"),
+    ("A.5.8", "Organizational", "Security integration in project management", "Planned", "", "Mandatory security and DPIA sign-off gate before system go-live"),
+    ("A.5.9", "Organizational", "Information and asset inventory", "Implemented", "", "Maintained in assets.csv with designated owners"),
+    ("A.5.10", "Organizational", "Acceptable use of information and assets", "Implemented", "", "Signed Acceptable Use Policy covering corporate devices and AI tools"),
+    ("A.5.11", "Organizational", "Return of organizational assets", "Implemented", "", "Mandatory hardware and token recovery in HR offboarding checklist"),
+    ("A.5.12", "Organizational", "Classification of information", "Implemented", "RSK-02", "Four-tier classification (Public, Internal, Confidential, Restricted)"),
+    ("A.5.13", "Organizational", "Labelling of information assets", "Planned", "RSK-02", "Metadata and document headers applied to Restricted PII exports"),
+    ("A.5.14", "Organizational", "Secure information transfer", "Implemented", "RSK-02", "Encrypted channels (TLS 1.3 / SFTP) enforced for external transfers"),
+    ("A.5.15", "Organizational", "Access control governance", "Implemented", "RSK-01", "Role-based access control enforced on core production systems"),
+    ("A.5.16", "Organizational", "Identity lifecycle management", "Implemented", "RSK-01", "Unique user IDs provisioned via centralized Active Directory/SSO"),
+    ("A.5.17", "Organizational", "Authentication credential management", "Implemented", "RSK-01", "MFA enforced for remote, privileged, and cloud console logins"),
+    ("A.5.18", "Organizational", "Access rights provisioning and review", "Implemented", "RSK-01", "Quarterly user access reviews and <15-min leaver revocation"),
+    ("A.5.19", "Organizational", "Information security in supplier relationships", "Planned", "", "Pre-onboarding vendor security due diligence questionnaires"),
+    ("A.5.20", "Organizational", "Security clauses in supplier agreements", "Planned", "", "Data protection addenda and SLA breach clauses in vendor contracts"),
+    ("A.5.21", "Organizational", "ICT supply chain risk management", "Planned", "", "Critical software and cloud sub-processor dependency mapping"),
+    ("A.5.22", "Organizational", "Supplier service monitoring and change review", "Planned", "", "Annual SLA and SOC 2/ISO report review for critical vendors"),
+    ("A.5.23", "Organizational", "Information security for cloud services", "Planned", "", "Shared responsibility matrix and cloud security baseline enforced"),
+    ("A.5.24", "Organizational", "Incident management planning and preparation", "Implemented", "", "Documented Incident Response Plan with 72-hour ODPC breach workflow"),
+    ("A.5.25", "Organizational", "Assessment and triage of security events", "Implemented", "", "SIEM alert severity matrix defining P1–P4 escalation thresholds"),
+    ("A.5.26", "Organizational", "Response to information security incidents", "Implemented", "", "Containment, eradication, and stakeholder notification runbooks"),
+    ("A.5.27", "Organizational", "Post-incident learning and improvement", "Planned", "", "Mandatory root-cause post-mortem after every P1/P2 security incident"),
+    ("A.5.28", "Organizational", "Collection and preservation of forensic evidence", "Planned", "", "Chain-of-custody log preservation aligned with Kenya CMCA 2018"),
+    ("A.5.29", "Organizational", "Information security during operational disruption", "Planned", "RSK-03", "Security controls maintained during DR failover and degraded modes"),
+    ("A.5.30", "Organizational", "ICT readiness for business continuity", "Planned", "RSK-03", "Defined RTO/RPO targets validated via annual DR drills"),
+    ("A.5.31", "Organizational", "Legal, statutory, and contractual compliance", "Implemented", "", "Maintained statutory register covering KDPA, CMCA, and sector rules"),
+    ("A.5.32", "Organizational", "Intellectual property rights protection", "Implemented", "", "Software license inventory and open-source compliance tracking"),
+    ("A.5.33", "Organizational", "Protection of organizational records", "Implemented", "RSK-02", "Immutable retention schedules for financial, audit, and statutory logs"),
+    ("A.5.34", "Organizational", "Privacy and protection of personal data (PII)", "Implemented", "RSK-02", "Aligned with Kenya Data Protection Act (KDPA 2019) & ODPC registration"),
+    ("A.5.35", "Organizational", "Independent review of information security", "Implemented", "", "Annual independent internal audit prior to certification surveillance"),
+    ("A.5.36", "Organizational", "Compliance with security policies and standards", "Implemented", "", "Quarterly technical compliance checks against baseline standards"),
+    ("A.5.37", "Organizational", "Documented operating procedures", "Implemented", "", "Version-controlled SOPs for backup, patching, firewall, and JML ops"),
+    # Theme A.6: People (8 controls)
+    ("A.6.1", "People", "Pre-employment background screening", "Implemented", "", "Identity, academic, and criminal record verification prior to hire"),
+    ("A.6.2", "People", "Security terms and conditions of employment", "Implemented", "", "Information security and confidentiality clauses in staff contracts"),
+    ("A.6.3", "People", "Security awareness, education, and training", "Implemented", "", "Mandatory onboarding and annual phishing/security training"),
+    ("A.6.4", "People", "Disciplinary process for security violations", "Implemented", "", "HR progressive disciplinary policy for deliberate policy breaches"),
+    ("A.6.5", "People", "Responsibilities after termination or change", "Implemented", "", "Post-employment NDA survival and immediate credential revocation"),
+    ("A.6.6", "People", "Confidentiality and non-disclosure agreements", "Implemented", "", "Signed NDAs required for staff, contractors, and external auditors"),
+    ("A.6.7", "People", "Remote working security controls", "Implemented", "", "Encrypted VPN, device disk encryption, and endpoint EDR for remote staff"),
+    ("A.6.8", "People", "Information security event reporting channel", "Implemented", "", "Dedicated phishing/incident reporting hotline and ITSM queue"),
+    # Theme A.7: Physical (14 controls)
+    ("A.7.1", "Physical", "Physical security perimeters", "Implemented", "", "Biometric access and mantrap doors protecting server rooms"),
+    ("A.7.2", "Physical", "Physical entry and visitor controls", "Implemented", "", "Visitor sign-in logs, escorts, and badge access across branches"),
+    ("A.7.3", "Physical", "Securing offices, rooms, and facilities", "Implemented", "", "Locked comms closets and restricted access to operations floors"),
+    ("A.7.4", "Physical", "Physical security monitoring and CCTV", "Implemented", "", "24/7 CCTV coverage of entry points and server rooms with 90-day retention"),
+    ("A.7.5", "Physical", "Protection against physical and environmental threats", "Implemented", "", "Fire suppression, smoke detection, and water leak sensors in data rooms"),
+    ("A.7.6", "Physical", "Working in secure areas", "Implemented", "", "Supervised maintenance and restriction of recording devices in server rooms"),
+    ("A.7.7", "Physical", "Clear desk and clear screen policy", "Implemented", "", "Automated 5-minute screen lock and locked storage for physical files"),
+    ("A.7.8", "Physical", "Equipment siting and protection", "Implemented", "", "Rack-mounted core hardware elevated against flooding and dust"),
+    ("A.7.9", "Physical", "Security of off-premises assets", "Implemented", "", "BitLocker/FileVault encryption and MDM tracking on field laptops"),
+    ("A.7.10", "Physical", "Storage media handling and disposal", "Implemented", "", "Encrypted USB restrictions and certified destruction of retired drives"),
+    ("A.7.11", "Physical", "Supporting utilities and power redundancy", "Implemented", "", "Dual-online UPS, automatic transfer switch, and backup diesel generator"),
+    ("A.7.12", "Physical", "Cabling security", "Implemented", "", "Structured conduit routing and locked patch panels preventing tampering"),
+    ("A.7.13", "Physical", "Equipment maintenance", "Implemented", "", "Scheduled preventive maintenance with logged vendor technician escorts"),
+    ("A.7.14", "Physical", "Secure disposal or re-use of equipment", "Implemented", "", "Cryptographic wipe and destruction certificates before hardware disposal"),
+    # Theme A.8: Technological (34 controls)
