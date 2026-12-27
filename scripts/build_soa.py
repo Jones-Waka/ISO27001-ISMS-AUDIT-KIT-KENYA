@@ -29,7 +29,7 @@ def main():
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fieldnames = ["control_id", "theme", "title", "applicable", "status", "risk_ids", "legal_driver", "justification"]
     with open(out_path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w = csv.DictWriter(f, fieldnames=fieldnames, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
 
