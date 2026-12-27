@@ -1,4 +1,4 @@
-[![ISMS Integrity CI](https://github.com)](https://github.com)
+[![ISMS Integrity CI](https://github.comJones-Waka/ISO27001-ISMS-AUDIT-KIT-KENYA/actions/workflows/isms-ci.yml/badge.svg)](https://github.comJones-Waka/ISO27001-ISMS-AUDIT-KIT-KENYA/actions/workflows/isms-ci.yml)
 
 # ISO/IEC 27001:2022 ISMS & First-Time Internal Audit Kit (Kenya)
 
