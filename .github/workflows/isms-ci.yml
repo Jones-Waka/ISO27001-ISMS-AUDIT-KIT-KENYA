@@ -22,20 +22,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build 93-control Annex A Statement of Applicability
-        run: python3 scripts/build_soa.py --sector sacco --out data/soa.csv
-
-      - name: Validate ISMS referential integrity
+      - name: Validate reference SACCO ISMS dataset
         run: python3 scripts/check_isms.py --dir data
 
-      - name: Test multi-sector client generator
-        run: python3 scripts/init_engagement.py --client "Demo Bank" --sector bank --dest /tmp/demo
-
-      - name: Commit generated 93-control SoA if updated
-        if: github.ref == 'refs/heads/main'
+      - name: Test all 5 sector presets (SACCO, Fintech, Bank, FMCG, Telecom)
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@https://github.com"
-          git add data/soa.csv
-          git diff --staged --quiet || git commit -m "chore: build full 93-control Annex A SoA"
-          git push
+          for sector in sacco fintech bank fmcg telecom; do
+            python3 scripts/init_engagement.py --client "Demo $sector" --sector "$sector" --dest "/tmp/demo-$sector"
+            python3 scripts/build_soa.py --sector "$sector" --template data/soa.csv --risks "/tmp/demo-$sector/risks.csv" --out "/tmp/demo-$sector/soa.csv"
+            printf "nc_id,grade,clause_or_control,risk_id,finding,corrective_action,due_date,status\n" > "/tmp/demo-$sector/nc_log.csv"
+            python3 scripts/check_isms.py --dir "/tmp/demo-$sector"
+          done
