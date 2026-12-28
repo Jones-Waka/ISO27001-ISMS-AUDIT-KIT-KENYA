@@ -7,15 +7,12 @@ import sys
 
 VALID_TREATMENTS = {"Mitigate", "Accept", "Transfer", "Avoid"}
 
-
 def rows(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-
 def ids(val):
     return [x.strip() for x in val.split(";") if x.strip()]
-
 
 def expected_rating(score):
     if score >= 15:
@@ -25,7 +22,6 @@ def expected_rating(score):
     if score >= 5:
         return "Medium"
     return "Low"
-
 
 def main():
     ap = argparse.ArgumentParser(description="Validate ISO/IEC 27001:2022 ISMS relational integrity")
@@ -41,7 +37,6 @@ def main():
 
     err = []
 
-    # 1. Enforce full 93-control Annex A Statement of Applicability
     if len(soa) != 93:
         err.append(f"SoA: expected 93 Annex A controls, found {len(soa)}")
 
@@ -52,7 +47,6 @@ def main():
             if rid not in risks:
                 err.append(f"{cid}: unknown risk '{rid}' in SoA")
 
-    # 2. Validate Risks & Bidirectional SoA Links
     for rid, r in risks.items():
         l_val = int(r["likelihood"])
         i_val = int(r["impact"])
@@ -76,7 +70,6 @@ def main():
             elif rid not in ids(soa[c].get("risk_ids", "")):
                 err.append(f"{rid}->{c}: missing reverse link in SoA")
 
-    # 3. Validate Risk Treatment Plan (data/rtp.csv) if present
     covered_risks = set()
     for t in rtps:
         tid = t["rtp_id"]
@@ -115,7 +108,6 @@ def main():
             if rid not in covered_risks:
                 err.append(f"{rid}: missing entry in rtp.csv")
 
-    # 4. Validate Nonconformity & Audit Findings Log (nc_log.csv)
     for n in ncs:
         ref = n["clause_or_control"].strip()
         if not re.match(r"^([4-9]|10)(\.\d+)*$|^A\.[5-8]\.\d+$", ref):
@@ -130,7 +122,6 @@ def main():
         f"PASS: {len(assets)} assets, {len(risks)} risks, {len(rtps)} RTP items, "
         f"{len(soa)} controls, {len(ncs)} findings verified."
     )
-
 
 if __name__ == "__main__":
     main()
