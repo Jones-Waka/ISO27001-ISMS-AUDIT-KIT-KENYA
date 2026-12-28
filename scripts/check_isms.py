@@ -8,15 +8,12 @@ import sys
 VALID_TREATMENTS = {"Mitigate", "Accept", "Transfer", "Avoid"}
 EXEC_APPROVERS = ("CEO", "BOARD", "MANAGING DIRECTOR", "CISO")
 
-
 def rows(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
-
 def ids(val):
     return [x.strip() for x in (val or "").split(";") if x.strip()]
-
 
 def expected_rating(score):
     if score >= 15:
@@ -26,7 +23,6 @@ def expected_rating(score):
     if score >= 5:
         return "Medium"
     return "Low"
-
 
 def main():
     ap = argparse.ArgumentParser(description="Validate ISO/IEC 27001:2022 ISMS relational integrity")
@@ -44,13 +40,15 @@ def main():
 
     err = []
 
-    # 1. Enforce full 93-control Annex A Statement of Applicability
+    # 1. Enforce full 93-control Annex A Statement of Applicability & 2-sentence rationale
     if len(soa) != 93:
         err.append(f"SoA: expected 93 Annex A controls, found {len(soa)}")
 
     for cid, c in soa.items():
-        if not (c.get("justification") or "").strip():
-            err.append(f"{cid}: missing justification in SoA")
+        just = (c.get("justification") or "").strip()
+        sentences = [s.strip() for s in just.split(".") if s.strip()]
+        if len(sentences) < 2:
+            err.append(f"{cid}: SoA justification must contain at least 2 complete sentences (found {len(sentences)})")
         for rid in ids(c.get("risk_ids")):
             if rid not in risks:
                 err.append(f"{cid}: unknown risk '{rid}' in SoA")
@@ -79,7 +77,7 @@ def main():
             elif rid not in ids(soa[c].get("risk_ids")):
                 err.append(f"{rid}->{c}: missing reverse link in SoA")
 
-    # 3. Validate Risk Treatment Plan & Clause 6.1.3(f) Residual Risk Sign-Off
+    # 3. Validate Risk Treatment Plan & Clause 6.1.3(f) Residual Risk Sign-Off & Conditions
     covered_risks = set()
     for t in rtps:
         tid = t["rtp_id"]
@@ -109,13 +107,19 @@ def main():
         if opt == "Mitigate" and rscore >= init_score:
             err.append(f"{tid}: Mitigate option must reduce residual_score ({rscore}) below initial score ({init_score})")
 
-        # Clause 6.1.3(f) residual risk acceptance sign-off checks
         approver = (t.get("approved_by") or "").strip()
         app_date = (t.get("approval_date") or "").strip()
+        conditions = (t.get("acceptance_conditions") or "").strip()
+        rev_date = (t.get("review_by_date") or "").strip()
+
         if not approver:
             err.append(f"{tid}: missing Clause 6.1.3(f) approved_by sign-off")
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", app_date):
             err.append(f"{tid}: invalid or missing approval_date '{app_date}' (expected YYYY-MM-DD)")
+        if not conditions:
+            err.append(f"{tid}: missing Clause 6.1.3(f) acceptance_conditions")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", rev_date):
+            err.append(f"{tid}: invalid or missing review_by_date '{rev_date}' (expected YYYY-MM-DD)")
         if rscore >= 10 and not any(k in approver.upper() for k in EXEC_APPROVERS):
             err.append(f"{tid}: High/Critical residual risk ({rscore}) requires CEO, Board, Managing Director, or CISO sign-off")
 
@@ -199,7 +203,6 @@ def main():
         f"{len(objs)} objectives, {doc_count} controlled docs, {ip_count} interested parties, "
         f"{sched_count} scheduled audits, {len(soa)} controls, {len(ncs)} findings verified."
     )
-
 
 if __name__ == "__main__":
     main()
