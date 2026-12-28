@@ -41,6 +41,10 @@ python3 scripts/import_findings.py 05-internal-audit/sample_incoming_findings.cs
 
 # 4. Run full bidirectional referential-integrity validation across the ISMS kit
 python3 scripts/check_isms.py --dir /tmp/client-kit
+
+# 5. Generate an executive Stage 1 Readiness & KPI Scorecard
+python3 scripts/audit_summary.py --dir data
+
 ```
 
 
