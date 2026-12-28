@@ -29,7 +29,7 @@ Run the end-to-end consulting and internal audit workflow from the repository ro
 
 ```bash
 # 1. Scaffold a new client engagement (sacco | fintech | bank | fmcg | telecom)
-python3 scripts/init_engagement.py --client "Savanna Fintech Ltd" --sector fintech --dest /tmp/client-kit
+python3 scripts/init_engagement.py --client "WakaPay Ltd" --sector fintech --dest /tmp/client-kit
 
 # 2. Generate the 93-control Annex A SoA and sync bidirectional risk links
 python3 scripts/build_soa.py --sector fintech --template data/soa.csv --risks /tmp/client-kit/risks.csv --out /tmp/client-kit/soa.csv
