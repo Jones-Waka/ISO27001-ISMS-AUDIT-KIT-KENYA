@@ -29,7 +29,7 @@ A.5.27,Organizational,Post-incident learning and improvement,Yes,Planned,,SASRA;
 A.5.28,Organizational,Collection and preservation of forensic evidence,Yes,Planned,,SASRA;KDPA,Chain-of-custody log preservation aligned with Kenya CMCA 2018
 A.5.29,Organizational,Information security during operational disruption,Yes,Planned,RSK-03,SASRA;KDPA,Security controls maintained during DR failover and degraded modes
 A.5.30,Organizational,ICT readiness for business continuity,Yes,Planned,RSK-03,SASRA;KDPA,Defined RTO/RPO targets validated via annual DR drills
-A.5.31,Organizational,Legal, statutory, and contractual compliance,Yes,SASRA;KDPA,
+A.5.31,Organizational,Legal, statutory, and contractual compliance,Yes,SASRA;KDPA
 A.5.32,Organizational,Intellectual property rights protection,Yes,Implemented,,SASRA;KDPA,Software license inventory and open-source compliance tracking
 A.5.33,Organizational,Protection of organizational records,Yes,Implemented,RSK-02,SASRA;KDPA,Immutable retention schedules for financial
 A.5.34,Organizational,Privacy and protection of personal data (PII),Yes,Implemented,RSK-02,SASRA;KDPA,Aligned with Kenya Data Protection Act (KDPA 2019) & ODPC rules
