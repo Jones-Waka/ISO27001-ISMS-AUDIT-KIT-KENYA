@@ -6,13 +6,14 @@ import re
 import sys
 
 VALID_TREATMENTS = {"Mitigate", "Accept", "Transfer", "Avoid"}
+EXEC_APPROVERS = ("CEO", "BOARD", "MANAGING DIRECTOR", "CISO")
 
 def rows(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 def ids(val):
-    return [x.strip() for x in val.split(";") if x.strip()]
+    return [x.strip() for x in (val or "").split(";") if x.strip()]
 
 def expected_rating(score):
     if score >= 15:
@@ -37,21 +38,23 @@ def main():
 
     err = []
 
+    # 1. Enforce full 93-control Annex A Statement of Applicability
     if len(soa) != 93:
         err.append(f"SoA: expected 93 Annex A controls, found {len(soa)}")
 
     for cid, c in soa.items():
-        if not c.get("justification", "").strip():
+        if not (c.get("justification") or "").strip():
             err.append(f"{cid}: missing justification in SoA")
-        for rid in ids(c.get("risk_ids", "")):
+        for rid in ids(c.get("risk_ids")):
             if rid not in risks:
                 err.append(f"{cid}: unknown risk '{rid}' in SoA")
 
+    # 2. Validate Risks & Bidirectional SoA Links
     for rid, r in risks.items():
         l_val = int(r["likelihood"])
         i_val = int(r["impact"])
         score = int(r["score"])
-        rating = r.get("rating", "").strip()
+        rating = (r.get("rating") or "").strip()
 
         if not (1 <= l_val <= 5 and 1 <= i_val <= 5):
             err.append(f"{rid}: likelihood/impact out of 1..5 range")
@@ -60,21 +63,22 @@ def main():
         if rating != expected_rating(score):
             err.append(f"{rid}: bad rating '{rating}' for score {score} (expected '{expected_rating(score)}')")
 
-        for a in ids(r.get("asset_ids", "")):
+        for a in ids(r.get("asset_ids")):
             if a not in assets:
                 err.append(f"{rid}: missing asset '{a}'")
 
-        for c in ids(r.get("control_ids", "")):
+        for c in ids(r.get("control_ids")):
             if c not in soa or soa[c]["applicable"] != "Yes":
                 err.append(f"{rid}: invalid or excluded control '{c}'")
-            elif rid not in ids(soa[c].get("risk_ids", "")):
+            elif rid not in ids(soa[c].get("risk_ids")):
                 err.append(f"{rid}->{c}: missing reverse link in SoA")
 
+    # 3. Validate Risk Treatment Plan & Clause 6.1.3(f) Residual Risk Sign-Off
     covered_risks = set()
     for t in rtps:
         tid = t["rtp_id"]
         rid = t["risk_id"]
-        opt = t.get("treatment_option", "").strip()
+        opt = (t.get("treatment_option") or "").strip()
 
         if rid not in risks:
             err.append(f"{tid}: unknown risk '{rid}'")
@@ -87,7 +91,7 @@ def main():
         rl = int(t["residual_likelihood"])
         ri = int(t["residual_impact"])
         rscore = int(t["residual_score"])
-        rrating = t.get("residual_rating", "").strip()
+        rrating = (t.get("residual_rating") or "").strip()
         init_score = int(risks[rid]["score"])
 
         if not (1 <= rl <= 5 and 1 <= ri <= 5):
@@ -99,7 +103,17 @@ def main():
         if opt == "Mitigate" and rscore >= init_score:
             err.append(f"{tid}: Mitigate option must reduce residual_score ({rscore}) below initial score ({init_score})")
 
-        for c in ids(t.get("control_ids", "")):
+        # Clause 6.1.3(f) residual risk acceptance sign-off checks
+        approver = (t.get("approved_by") or "").strip()
+        app_date = (t.get("approval_date") or "").strip()
+        if not approver:
+            err.append(f"{tid}: missing Clause 6.1.3(f) approved_by sign-off")
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", app_date):
+            err.append(f"{tid}: invalid or missing approval_date '{app_date}' (expected YYYY-MM-DD)")
+        if rscore >= 10 and not any(k in approver.upper() for k in EXEC_APPROVERS):
+            err.append(f"{tid}: High/Critical residual risk ({rscore}) requires CEO, Board, Managing Director, or CISO sign-off")
+
+        for c in ids(t.get("control_ids")):
             if c not in soa or soa[c]["applicable"] != "Yes":
                 err.append(f"{tid}: invalid or excluded control '{c}'")
 
@@ -108,8 +122,9 @@ def main():
             if rid not in covered_risks:
                 err.append(f"{rid}: missing entry in rtp.csv")
 
+    # 4. Validate Nonconformity & Audit Findings Log (nc_log.csv)
     for n in ncs:
-        ref = n["clause_or_control"].strip()
+        ref = (n.get("clause_or_control") or "").strip()
         if not re.match(r"^([4-9]|10)(\.\d+)*$|^A\.[5-8]\.\d+$", ref):
             err.append(f"{n['nc_id']}: invalid ISO clause or Annex A ref '{ref}'")
         if n.get("risk_id") and n["risk_id"] not in risks:
@@ -119,7 +134,7 @@ def main():
         sys.exit("\n".join(err))
 
     print(
-        f"PASS: {len(assets)} assets, {len(risks)} risks, {len(rtps)} RTP items, "
+        f"PASS: {len(assets)} assets, {len(risks)} risks, {len(rtps)} RTP items (Clause 6.1.3f signed off), "
         f"{len(soa)} controls, {len(ncs)} findings verified."
     )
 
