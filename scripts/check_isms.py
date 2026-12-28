@@ -149,12 +149,55 @@ def main():
         if not src or src in {"tbd", "to be determined", "n/a"}:
             err.append(f"{oid}: missing or TBD data_source")
 
+    # 6. Validate Clause 7.5 Document Control & Clause 4.2 Interested Parties
+    doc_path = d / "document_control.csv"
+    doc_count = 0
+    if doc_path.exists():
+        docs = rows(doc_path)
+        doc_count = len(docs)
+        for doc in docs:
+            did = doc["doc_id"]
+            if not (doc.get("approved_by") or "").strip():
+                err.append(f"{did}: missing Clause 7.5 approved_by")
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", (doc.get("next_review_date") or "").strip()):
+                err.append(f"{did}: invalid next_review_date")
+
+    ip_path = d / "interested_parties.csv"
+    ip_count = 0
+    if ip_path.exists():
+        ips = rows(ip_path)
+        ip_count = len(ips)
+        for ip in ips:
+            for rid in ids(ip.get("linked_risk_ids")):
+                if rid not in risks:
+                    err.append(f"{ip['party_id']}: unknown linked risk '{rid}'")
+
+    # 7. Validate Clause 9.2 Recurring Audit Schedule (Independence & 3-Cycle Rotation)
+    sched_path = d.parent / "05-internal-audit" / "audit_schedule.csv"
+    sched_count = 0
+    if sched_path.exists():
+        sched_rows = rows(sched_path)
+        sched_count = len(sched_rows)
+        domain_history = {}
+        for row in sorted(sched_rows, key=lambda x: x["scheduled_window"]):
+            aid = row["audit_id"]
+            auditor = (row.get("lead_auditor") or "").strip()
+            auditee = (row.get("auditee_owner") or "").strip()
+            domain = (row.get("scope_domain") or "").strip()
+            if auditor and auditor == auditee:
+                err.append(f"{aid}: ISO 19011 independence violation (lead_auditor == auditee_owner)")
+            hist = domain_history.setdefault(domain, [])
+            hist.append(auditor)
+            if len(hist) >= 3 and len(set(hist[-3:])) == 1:
+                err.append(f"{aid}: auditor rotation violation — '{auditor}' assigned to '{domain}' 3 consecutive cycles")
+
     if err:
         sys.exit("\n".join(err))
 
     print(
         f"PASS: {len(assets)} assets, {len(risks)} risks, {len(rtps)} RTP items (Clause 6.1.3f signed off), "
-        f"{len(objs)} objectives, {len(soa)} controls, {len(ncs)} findings verified."
+        f"{len(objs)} objectives, {doc_count} controlled docs, {ip_count} interested parties, "
+        f"{sched_count} scheduled audits, {len(soa)} controls, {len(ncs)} findings verified."
     )
 
 
