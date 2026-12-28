@@ -1,0 +1,7 @@
+party_id,interested_party,category,key_requirements,linked_risk_ids,compliance_mechanism
+IP-01,Office of the Data Protection Commissioner (ODPC),Statutory Regulator,KDPA 2019 compliance; 72-hour personal data breach notification; valid DPIA & RoPA,RSK-02,ISMS-SOP-03 & KDPA DPIA/RoPA Register
+IP-02,Sector Regulator (SASRA / CBK / CA Kenya),Supervisory Regulator,ICT risk governance; core system resilience; outsourcing & third-party oversight,RSK-01;RSK-03,BIA/DR Test Summary & Vendor Register
+IP-03,Customers & Members,External Stakeholders,Confidentiality of financial/PII data; uninterrupted digital & branch service availability,RSK-01;RSK-02;RSK-03,Encryption (A.8.24) & 99.95% SLA
+IP-04,Employees & Contractors,Internal Stakeholders,Clear acceptable use & AI rules; protection of staff biometric/HR records; role clarity,RSK-01;RSK-02,Clause 7.2/7.3 Training & Biometric VLAN
+IP-05,Board & Executive Leadership,Governance Body,Demonstrable risk reduction; transparent residual risk sign-off; OPEX predictability,RSK-01;RSK-02;RSK-03,Clause 9.3 Management Review & RTP Sign-Off
+IP-06,Cloud & Core Banking Sub-Processors,Third-Party Suppliers,Signed KDPA Data Processing Agreements (DPAs); PAM-controlled vendor support access,RSK-01;RSK-02,Annex A.5.19-22 Supplier Register
