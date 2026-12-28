@@ -84,6 +84,37 @@ class TestISMSIntegrityEngine(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0)
         self.assertIn("root_cause", res.stderr)
 
+    def test_audit_summary_scorecard_generates_cleanly(self):
+        res = subprocess.run(
+            ["python3", "scripts/audit_summary.py", "--dir", str(self.tmp / "data")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("Stage 1 Gate Verdict:", res.stdout)
+        self.assertIn("Clause 6.2 Information Security Objectives", res.stdout)
+
+    def test_multi_sector_scaffolding_and_soa_sync(self):
+        client_dir = self.tmp / "fintech-client"
+        r1 = subprocess.run(
+            ["python3", "scripts/init_engagement.py", "--client", "Test Fintech", "--sector", "fintech", "--dest", str(client_dir)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(r1.returncode, 0, r1.stderr)
+        r2 = subprocess.run(
+            ["python3", "scripts/build_soa.py", "--sector", "fintech", "--template", "data/soa.csv", "--risks", str(client_dir / "risks.csv"), "--out", str(client_dir / "soa.csv")],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(r2.returncode, 0, r2.stderr)
+        r3 = subprocess.run(
+            ["python3", "scripts/check_isms.py", "--dir", str(client_dir)],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(r3.returncode, 0, r3.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
