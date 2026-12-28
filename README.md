@@ -19,7 +19,9 @@ flowchart LR
 
 ## 2. Repository Structure
 * **[data/](./data/)**: Core relational tables (`assets.csv`, `risks.csv`, `rtp.csv` Risk Treatment Plan, 93-control `soa.csv`, and `nc_log.csv`).
-* **[docs/](./docs/)**: Clause 4 statutory context, Stage 1 readiness checklist, Clause 9.3 Management Review template, **[Stage 1 & Stage 2 Audit SOP](./docs/04-end-to-end-audit-process.md)**, and **[5×5 Risk Methodology](./docs/05-risk-assessment-methodology.md)**.
+* **[docs/](./docs/)**: Clause 4 statutory context, Stage 1 readiness checklist, Clause 9.3 Management Review template, **[Stage 1 & Stage 2 Audit SOP](./docs/04-end-to-end-audit-process.md)**, **[5×5 Risk Methodology](./docs/05-risk-assessment-methodology.md)**, and **[ISMS Operational & Evidence Registers](./docs/06-isms-operations-and-evidence-register.md)**.
+* **[04-policies/](./04-policies/)**: Stage 1 mandatory policy suite (Master InfoSec Policy, Access Control & PAM, 72-Hour ODPC Breach SOP, and Acceptable Use & AI Governance Policy).
+
 * **[05-internal-audit/](./05-internal-audit/)**: ISO 19011 audit checklist, initial audit report (`IA-2027-01`), 5-Whys CAPA tracker, and sample findings CSV.
 * **[scripts/](./scripts/)**: Python CLI tools (`init_engagement.py`, `build_soa.py`, `import_findings.py`, `check_isms.py`).
 
