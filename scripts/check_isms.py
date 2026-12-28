@@ -8,12 +8,15 @@ import sys
 VALID_TREATMENTS = {"Mitigate", "Accept", "Transfer", "Avoid"}
 EXEC_APPROVERS = ("CEO", "BOARD", "MANAGING DIRECTOR", "CISO")
 
+
 def rows(path):
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
+
 def ids(val):
     return [x.strip() for x in (val or "").split(";") if x.strip()]
+
 
 def expected_rating(score):
     if score >= 15:
@@ -23,6 +26,7 @@ def expected_rating(score):
     if score >= 5:
         return "Medium"
     return "Low"
+
 
 def main():
     ap = argparse.ArgumentParser(description="Validate ISO/IEC 27001:2022 ISMS relational integrity")
@@ -35,6 +39,8 @@ def main():
     ncs = rows(d / "nc_log.csv")
     rtp_path = d / "rtp.csv"
     rtps = rows(rtp_path) if rtp_path.exists() else []
+    obj_path = d / "objectives.csv"
+    objs = rows(obj_path) if obj_path.exists() else []
 
     err = []
 
@@ -130,13 +136,27 @@ def main():
         if n.get("risk_id") and n["risk_id"] not in risks:
             err.append(f"{n['nc_id']}: unknown risk '{n['risk_id']}'")
 
+    # 5. Validate Clause 6.2 Information Security Objectives (objectives.csv)
+    for o in objs:
+        oid = o["objective_id"]
+        linked_risks = ids(o.get("risk_ids"))
+        if not linked_risks:
+            err.append(f"{oid}: Clause 6.2 objective must link to at least one risk_id")
+        for rid in linked_risks:
+            if rid not in risks:
+                err.append(f"{oid}: unknown risk '{rid}' in objectives.csv")
+        src = (o.get("data_source") or "").strip().lower()
+        if not src or src in {"tbd", "to be determined", "n/a"}:
+            err.append(f"{oid}: missing or TBD data_source")
+
     if err:
         sys.exit("\n".join(err))
 
     print(
         f"PASS: {len(assets)} assets, {len(risks)} risks, {len(rtps)} RTP items (Clause 6.1.3f signed off), "
-        f"{len(soa)} controls, {len(ncs)} findings verified."
+        f"{len(objs)} objectives, {len(soa)} controls, {len(ncs)} findings verified."
     )
+
 
 if __name__ == "__main__":
     main()
