@@ -9,7 +9,7 @@ We actively invite **ISO/IEC 27001 Lead Auditors, CISAs, Data Protection Officer
 
 ## High-Value Peer Review & Contribution Areas
 1. **Annex A Control Nuances (`data/soa.csv`):** Refining control justifications, implementation guidance, or sector applicability across Organizational (`A.5`), People (`A.6`), Physical (`A.7`), and Technological (`A.8`) themes.
-2. **Kenyan & East African Statutory Mappings (`scripts/build_soa.py`, `docs/`):** Expanding regulatory cross-walks for **KDPA (2019) / ODPC**, **SASRA**, **CBK Prudential Guidelines**, **NPS Act**, **CA Kenya**, **CMCA (2018)**, or regional EAC frameworks (e.g., Uganda DPPA, Rwanda NCSA, Tanzania PDPA).
+2. **KenyanStatutory Mappings (`scripts/build_soa.py`, `docs/`):** Expanding regulatory cross-walks for **KDPA (2019) / ODPC**, **SASRA**, **CBK Prudential Guidelines**, **NPS Act**, **CA Kenya**, **CMCA (2018)**
 3. **ISO 19011 Audit Workpapers & CAPA Logic (`05-internal-audit/`, `scripts/import_findings.py`):** Enhancing sampling criteria, Stage 1/Stage 2 readiness checklists, and 5-Whys root-cause validation rules.
 4. **Python CLI & CI/CD Integrity (`scripts/check_isms.py`):** Adding stricter automated checks for residual risk acceptance (`Clause 6.1.3 f`), overdue CAPAs, or multi-sector starter presets (`scripts/init_engagement.py`).
 
