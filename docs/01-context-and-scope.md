@@ -9,6 +9,7 @@
 * **Primary Drivers:** First-time ISO/IEC 27001:2022 certification required by institutional partners and statutory compliance with **SASRA** and **KDPA (2019)**.
 * **Interested Parties Traceability:** Internal and external stakeholders—including ODPC, SASRA/CBK/CA Kenya, members/customers, employees, Board leadership, and cloud sub-processors—are tracked with their requirements and linked risks in [`data/interested_parties.csv`](../data/interested_parties.csv).
 * **Climate Change Assessment (Amendment 1:2024):** Grid power instability and regional flooding risks are assessed under physical continuity controls (`A.7.11`, `A.8.14`) with dual-ISP failover and generator/UPS redundancy.
+* ISO/IEC 27001:2022/Amd 1:2024 Climate Action Compliance: Specifically addresses the two mandatory editorial additions introduced by Amendment 1:2024—evaluating climate change relevance under Clause 4.1 (grid power instability and regional flooding in Nairobi/branches) and tracking climate-related stakeholder expectations under Clause 4.2 (IP-02, IP-03), mitigated via A.7.11 (UPS/generator) and A.8.14 (dual-ISP SD-WAN/multi-AZ failover). Note: Amendment 1:2024 made zero changes to the 93 Annex A controls.
 
 ---
 
