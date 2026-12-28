@@ -18,9 +18,12 @@ flowchart LR
 ```
 
 ## 2. Repository Structure
-* **[data/](./data/)**: Core relational tables (`assets.csv`, `risks.csv`, `rtp.csv` Risk Treatment Plan, 93-control `soa.csv`, and `nc_log.csv`).
-* **[docs/](./docs/)**: Clause 4 statutory context, Stage 1 readiness checklist, Clause 9.3 Management Review template, **[Stage 1 & Stage 2 Audit SOP](./docs/04-end-to-end-audit-process.md)**, **[5×5 Risk Methodology](./docs/05-risk-assessment-methodology.md)**, and **[ISMS Operational & Evidence Registers](./docs/06-isms-operations-and-evidence-register.md)**.
-* **[04-policies/](./04-policies/)**: Stage 1 mandatory policy suite (Master InfoSec Policy, Access Control & PAM, 72-Hour ODPC Breach SOP, and Acceptable Use & AI Governance Policy).
+* **[data/](./data/)**: Relational ISMS tables (`assets.csv`, `risks.csv`, `rtp.csv`, `objectives.csv`, 93-control `soa.csv`, and `nc_log.csv`).
+* **[docs/](./docs/)**: Clause 4 context, Stage 1 readiness checklist, Clause 9.3 Management Review, **[Audit SOP](./docs/04-end-to-end-audit-process.md)**, **[5×5 Risk Methodology](./docs/05-risk-assessment-methodology.md)**, **[Operational Registers](./docs/06-isms-operations-and-evidence-register.md)**, **[BIA & DR Summary](./docs/07-bia-and-dr-test-summary.md)**, **[Clause 6.2 Objectives](./docs/08-clause62-objectives-kpi-register.md)**, and **[Clauses 7.2–7.3 Competence & Awareness](./docs/09-clause72-73-competence-and-awareness.md)**.
+* **[04-policies/](./04-policies/)**: Stage 1 policy suite (Master InfoSec, Access/PAM, 72-hr ODPC Breach SOP, AI/AUP, & KDPA DPIA/RoPA).
+* **[05-internal-audit/](./05-internal-audit/)**: ISO 19011 checklist, `IA-2027-01` report, 5-Whys CAPA tracker, and **[3-Year Recurring Audit Programme](./05-internal-audit/04-recurring-audit-programme.md)**.
+* **[scripts/](./scripts/)**: Python CLI tools (`init_engagement.py`, `build_soa.py`, `import_findings.py`, `check_isms.py`, `audit_summary.py`).
+
 
 * **[05-internal-audit/](./05-internal-audit/)**: ISO 19011 audit checklist, initial audit report (`IA-2027-01`), 5-Whys CAPA tracker, and sample findings CSV.
 * **[scripts/](./scripts/)**: Python CLI tools (`init_engagement.py`, `build_soa.py`, `import_findings.py`, `check_isms.py`).
