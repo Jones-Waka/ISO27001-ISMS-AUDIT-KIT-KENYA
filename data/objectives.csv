@@ -1,0 +1,5 @@
+objective_id,title,risk_ids,kpi_metric,target,data_source,frequency,owner,review_date,status
+OBJ-01,Eliminate unauthorized privileged database access,RSK-01,PAM-monitored DBA session coverage,100%,PAM Vault & Wazuh SIEM logs,Monthly,Head of ICT,2027-03-28,In Progress
+OBJ-02,Protect member PII across digital and staging channels,RSK-02,Unmasked PII records in UAT/staging,0,Automated DB schema scan & DPO audit,Monthly,DPO / Digital Lead,2027-03-28,In Progress
+OBJ-03,Guarantee ransomware backup recoverability,RSK-03,Monthly off-site backup restore pass rate,100%,Backup console & restore drill logs,Monthly,Infrastructure Lead,2027-03-28,On Track
+OBJ-04,Maintain 100% staff security & KDPA awareness,RSK-01;RSK-02,Staff training completion & phishing click rate,100% trained / <5% click,HR LMS & phishing simulation report,Quarterly,HR & InfoSec Lead,2027-03-28,On Track
