@@ -1,5 +1,5 @@
 doc_id,title,file_path,version,owner,approved_by,effective_date,next_review_date,status
-DOC-01,ISMS Scope Statement (Clause 4.3),docs/01-isms-scope-statement.md,1.1,ISMS Lead,CEO / Managing Director,2026-12-28,2027-12-28,Approved
+DOC-01,Clause 4 Organizational Context & Scope Statement,docs/01-context-and-scope.md,1.1,ISMS Lead,CEO / Managing Director,2026-12-28,2027-12-28,Approved
 DOC-02,Master Information Security Policy (Clause 5.2),04-policies/01-master-infosec-policy.md,1.0,ISMS Lead,CEO / Board,2026-11-01,2027-11-01,Approved
 DOC-03,Access Control & Privileged Access Policy,04-policies/02-access-control-policy.md,1.0,Head of ICT,ISMS Lead,2026-11-01,2027-11-01,Approved
 DOC-04,Incident Response & 72-Hour ODPC Breach SOP,04-policies/03-incident-response-odpc-sop.md,1.0,InfoSec / DPO,CEO / Managing Director,2026-11-01,2027-11-01,Approved
