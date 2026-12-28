@@ -1,94 +1,94 @@
 control_id,theme,title,applicable,status,risk_ids,legal_driver,justification
-A.5.1,Organizational,Organizational Control A.5.1,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.2,Organizational,Organizational Control A.5.2,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.3,Organizational,Organizational Control A.5.3,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.4,Organizational,Organizational Control A.5.4,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.5,Organizational,Organizational Control A.5.5,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.6,Organizational,Organizational Control A.5.6,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.7,Organizational,Organizational Control A.5.7,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.8,Organizational,Organizational Control A.5.8,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.9,Organizational,Organizational Control A.5.9,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.10,Organizational,Organizational Control A.5.10,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.11,Organizational,Organizational Control A.5.11,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.12,Organizational,Organizational Control A.5.12,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.13,Organizational,Organizational Control A.5.13,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.14,Organizational,Organizational Control A.5.14,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.15,Organizational,Organizational Control A.5.15,Yes,Implemented,RSK-01,SASRA;KDPA,RBAC enforced on core ledgers
-A.5.16,Organizational,Organizational Control A.5.16,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.17,Organizational,Organizational Control A.5.17,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.18,Organizational,Organizational Control A.5.18,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.19,Organizational,Organizational Control A.5.19,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.20,Organizational,Organizational Control A.5.20,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.21,Organizational,Organizational Control A.5.21,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.22,Organizational,Organizational Control A.5.22,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.23,Organizational,Organizational Control A.5.23,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.24,Organizational,Organizational Control A.5.24,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.25,Organizational,Organizational Control A.5.25,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.26,Organizational,Organizational Control A.5.26,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.27,Organizational,Organizational Control A.5.27,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.28,Organizational,Organizational Control A.5.28,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.29,Organizational,Organizational Control A.5.29,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.30,Organizational,Organizational Control A.5.30,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.31,Organizational,Organizational Control A.5.31,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.32,Organizational,Organizational Control A.5.32,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.33,Organizational,Organizational Control A.5.33,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.34,Organizational,Organizational Control A.5.34,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.35,Organizational,Organizational Control A.5.35,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.36,Organizational,Organizational Control A.5.36,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.5.37,Organizational,Organizational Control A.5.37,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.1,People,People Control A.6.1,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.2,People,People Control A.6.2,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.3,People,People Control A.6.3,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.4,People,People Control A.6.4,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.5,People,People Control A.6.5,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.6,People,People Control A.6.6,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.7,People,People Control A.6.7,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.6.8,People,People Control A.6.8,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.1,Physical,Physical Control A.7.1,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.2,Physical,Physical Control A.7.2,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.3,Physical,Physical Control A.7.3,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.4,Physical,Physical Control A.7.4,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.5,Physical,Physical Control A.7.5,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.6,Physical,Physical Control A.7.6,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.7,Physical,Physical Control A.7.7,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.8,Physical,Physical Control A.7.8,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.9,Physical,Physical Control A.7.9,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.10,Physical,Physical Control A.7.10,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.11,Physical,Physical Control A.7.11,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.12,Physical,Physical Control A.7.12,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.13,Physical,Physical Control A.7.13,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.7.14,Physical,Physical Control A.7.14,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.1,Technological,Technological Control A.8.1,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.2,Technological,Technological Control A.8.2,Yes,Partially Implemented,RSK-01,SASRA;KDPA,PAM enforced; quarterly review pending
-A.8.3,Technological,Technological Control A.8.3,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.4,Technological,Technological Control A.8.4,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.5,Technological,Technological Control A.8.5,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.6,Technological,Technological Control A.8.6,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.7,Technological,Technological Control A.8.7,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.8,Technological,Technological Control A.8.8,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.9,Technological,Technological Control A.8.9,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.10,Technological,Technological Control A.8.10,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.11,Technological,Technological Control A.8.11,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.12,Technological,Technological Control A.8.12,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.13,Technological,Technological Control A.8.13,Yes,Implemented,RSK-03,SASRA;KDPA,Immutable 3-2-1 backups tested monthly
-A.8.14,Technological,Technological Control A.8.14,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.15,Technological,Technological Control A.8.15,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.16,Technological,Technological Control A.8.16,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.17,Technological,Technological Control A.8.17,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.18,Technological,Technological Control A.8.18,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.19,Technological,Technological Control A.8.19,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.20,Technological,Technological Control A.8.20,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.21,Technological,Technological Control A.8.21,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.22,Technological,Technological Control A.8.22,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.23,Technological,Technological Control A.8.23,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.24,Technological,Technological Control A.8.24,Yes,Partially Implemented,RSK-02,SASRA;KDPA,TLS 1.3 active; field encryption pending
-A.8.25,Technological,Technological Control A.8.25,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.26,Technological,Technological Control A.8.26,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.27,Technological,Technological Control A.8.27,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.28,Technological,Technological Control A.8.28,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.29,Technological,Technological Control A.8.29,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.30,Technological,Technological Control A.8.30,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.31,Technological,Technological Control A.8.31,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.32,Technological,Technological Control A.8.32,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.33,Technological,Technological Control A.8.33,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
-A.8.34,Technological,Technological Control A.8.34,Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline
+A.5.1,Organizational,Information security policy framework,Yes,Implemented,,SASRA;KDPA,Board-approved ISMS policy reviewed annually
+A.5.2,Organizational,Information security roles and accountability,Yes,Implemented,,SASRA;KDPA,Signed RACI matrix across ICT and risk owners
+A.5.3,Organizational,Segregation of conflicting duties,Yes,Implemented,RSK-01,SASRA;KDPA,Maker-checker controls on core financial ledgers
+A.5.4,Organizational,Annex A.5.4 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.5,Organizational,Annex A.5.5 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.6,Organizational,Annex A.5.6 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.7,Organizational,Annex A.5.7 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.8,Organizational,Annex A.5.8 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.9,Organizational,Information and asset inventory,Yes,Implemented,,SASRA;KDPA,Maintained in assets.csv with designated owners
+A.5.10,Organizational,Annex A.5.10 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.11,Organizational,Annex A.5.11 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.12,Organizational,Annex A.5.12 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.13,Organizational,Annex A.5.13 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.14,Organizational,Annex A.5.14 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.15,Organizational,Access control governance,Yes,Implemented,RSK-01,SASRA;KDPA,RBAC enforced on core production systems
+A.5.16,Organizational,Annex A.5.16 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.17,Organizational,Annex A.5.17 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.18,Organizational,Access rights provisioning and review,Yes,Implemented,RSK-01,SASRA;KDPA,Quarterly user access reviews and <15-min leaver revocation
+A.5.19,Organizational,Annex A.5.19 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.20,Organizational,Annex A.5.20 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.21,Organizational,Annex A.5.21 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.22,Organizational,Annex A.5.22 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.23,Organizational,Annex A.5.23 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.24,Organizational,Incident management planning and preparation,Yes,Implemented,,SASRA;KDPA,72-hour ODPC and sector regulator breach workflow
+A.5.25,Organizational,Annex A.5.25 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.26,Organizational,Annex A.5.26 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.27,Organizational,Annex A.5.27 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.28,Organizational,Annex A.5.28 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.29,Organizational,Annex A.5.29 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.30,Organizational,Annex A.5.30 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.31,Organizational,Annex A.5.31 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.32,Organizational,Annex A.5.32 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.33,Organizational,Annex A.5.33 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.34,Organizational,Privacy and protection of personal data (PII),Yes,Implemented,RSK-02,SASRA;KDPA,Aligned with Kenya Data Protection Act (KDPA 2019)
+A.5.35,Organizational,Annex A.5.35 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.36,Organizational,Annex A.5.36 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.5.37,Organizational,Annex A.5.37 (Organizational Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.1,People,Annex A.6.1 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.2,People,Annex A.6.2 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.3,People,"Security awareness, education, and training",Yes,Implemented,,SASRA;KDPA,Mandatory onboarding and annual security training
+A.6.4,People,Annex A.6.4 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.5,People,Annex A.6.5 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.6,People,Annex A.6.6 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.7,People,Annex A.6.7 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.6.8,People,Annex A.6.8 (People Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.1,Physical,Physical security perimeters,Yes,Implemented,,SASRA;KDPA,Biometric access and mantrap doors protecting server rooms
+A.7.2,Physical,Annex A.7.2 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.3,Physical,Annex A.7.3 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.4,Physical,Annex A.7.4 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.5,Physical,Annex A.7.5 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.6,Physical,Annex A.7.6 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.7,Physical,Annex A.7.7 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.8,Physical,Annex A.7.8 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.9,Physical,Annex A.7.9 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.10,Physical,Annex A.7.10 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.11,Physical,Annex A.7.11 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.12,Physical,Annex A.7.12 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.13,Physical,Annex A.7.13 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.7.14,Physical,Annex A.7.14 (Physical Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.1,Technological,Annex A.8.1 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.2,Technological,Privileged access rights management,Yes,Partially Implemented,RSK-01,SASRA;KDPA,PAM enforced for DBAs; quarterly privileged review overdue
+A.8.3,Technological,Annex A.8.3 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.4,Technological,Annex A.8.4 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.5,Technological,Annex A.8.5 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.6,Technological,Annex A.8.6 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.7,Technological,Annex A.8.7 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.8,Technological,Annex A.8.8 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.9,Technological,Annex A.8.9 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.10,Technological,Annex A.8.10 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.11,Technological,Annex A.8.11 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.12,Technological,Annex A.8.12 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.13,Technological,Information backup and recovery,Yes,Implemented,RSK-03,SASRA;KDPA,Immutable 3-2-1 off-site backups tested monthly
+A.8.14,Technological,Annex A.8.14 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.15,Technological,Event logging and audit trails,Yes,Implemented,RSK-01,SASRA;KDPA,"Centralized SIEM ingestion across firewalls, AD, DBs, and cloud"
+A.8.16,Technological,Annex A.8.16 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.17,Technological,Annex A.8.17 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.18,Technological,Annex A.8.18 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.19,Technological,Annex A.8.19 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.20,Technological,Annex A.8.20 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.21,Technological,Annex A.8.21 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.22,Technological,Annex A.8.22 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.23,Technological,Annex A.8.23 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.24,Technological,Use of cryptography and key management,Yes,Partially Implemented,RSK-02,SASRA;KDPA,TLS 1.3 active; field-level PII encryption pending
+A.8.25,Technological,Annex A.8.25 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.26,Technological,Annex A.8.26 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.27,Technological,Annex A.8.27 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.28,Technological,Annex A.8.28 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.29,Technological,Annex A.8.29 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.30,Technological,Annex A.8.30 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.31,Technological,Annex A.8.31 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.32,Technological,Annex A.8.32 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.33,Technological,Annex A.8.33 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
+A.8.34,Technological,Annex A.8.34 (Technological Safeguard),Yes,Planned,,SASRA;KDPA,Required under SASRA and KDPA baseline risk treatment plan
