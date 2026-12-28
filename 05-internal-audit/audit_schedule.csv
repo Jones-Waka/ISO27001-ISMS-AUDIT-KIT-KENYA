@@ -1,0 +1,6 @@
+audit_id,cycle_year,scheduled_window,scope_domain,lead_auditor,auditee_owner,previous_result,status
+IA-2027-01,2027,2027-01,Clauses 4-10 & High-Risk Access/Crypto (A.5.15;A.8.2;A.8.24),W. Kioko (Lead Auditor),Head of ICT,Baseline (First Audit),Completed
+IA-2027-02,2027,2027-06,CAPA Verification & People/Physical Controls (A.6.1-6.8;A.7.1-7.14),A. Mwangi (Peer Auditor),HR & Facilities Lead,CAPA Follow-Up,Scheduled
+IA-2028-01,2028,2028-01,Clauses 4-10 & High-Risk Access/Crypto (A.5.15;A.8.2;A.8.24),A. Mwangi (Peer Auditor),Head of ICT,2 Major/Minor NCs in 2027,Planned
+IA-2028-02,2028,2028-06,Supplier Governance & Secure SDLC (A.5.19-23;A.8.25-33),W. Kioko (Lead Auditor),Digital & Procurement Leads,First Full Cycle,Planned
+IA-2029-01,2029,2029-01,Clauses 4-10 & High-Risk Access/Crypto (A.5.15;A.8.2;A.8.24),External CISA / Lead Auditor,Head of ICT,Conform in 2028,Planned
